@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Chip, EmptyView, ErrorView, ItemCard, LoadingView, ScreenHeader } from '../../../components';
+import { Avatar, Chip, EmptyView, ErrorView, ItemCard, LoadingView, ScreenHeader } from '../../../components';
+import { useAuth } from '../../account/AuthContext';
 import { colors, fontSize, radius, spacing } from '../../../theme';
 import { TabScreenProps } from '../../../navigation/types';
 import { ItemType } from '../../../types/enums';
@@ -29,6 +30,7 @@ function useDebounced<T>(value: T, ms = 400) {
 
 /** F1.1 Trang chủ: tìm theo tên/địa điểm, lọc Tặng/Trao đổi, sắp theo khoảng cách */
 export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
+  const { user } = useAuth();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('ALL');
   const q = useDebounced(search.trim());
@@ -49,7 +51,20 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScreenHeader title="Trao đổi đồ cũ" subtitle="Tặng và đổi đồ với người gần bạn" />
+      <ScreenHeader
+        title="Trao đổi đồ cũ"
+        subtitle="Tặng và đổi đồ với người gần bạn"
+        right={
+          <Pressable
+            onPress={() => navigation.navigate('Profile')}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Tài khoản của tôi"
+          >
+            <Avatar name={user?.fullname} url={user?.avatar} size={36} />
+          </Pressable>
+        }
+      />
       <View style={styles.controls}>
         <View style={styles.search}>
           <Ionicons name="search" size={18} color={colors.textMuted} />

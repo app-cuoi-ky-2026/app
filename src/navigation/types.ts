@@ -18,6 +18,7 @@ export type RootStackParamList = {
   // Đăng nhập (TV1)
   Login: undefined;
   Register: undefined;
+  Profile: undefined; // Tài khoản của tôi (TV1)
   // Khung chính
   MainTabs: NavigatorScreenParams<MainTabParamList> | undefined;
   // Bài đăng (TV1)

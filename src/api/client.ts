@@ -123,43 +123,53 @@ export const api = {
   },
 
   /**
-   * Tải một tệp lên (multipart, trường file). Dùng fetch vì FormData của React Native
-   * ổn định hơn với fetch; vẫn tự làm mới token khi 401.
+   * Tải một tệp lên (multipart, trường file); vẫn tự làm mới token khi 401.
+   * Dùng XMLHttpRequest của React Native vì chỉ nó gửi được phần { uri, name, type } trong FormData.
+   * Không dùng fetch: từ Expo SDK 52+ fetch toàn cục là expo/fetch, không hỗ trợ uri trong FormData
+   * (báo "Unsupported FormDataPart implementation"). axios cũng hay lỗi với FormData trên Android.
    */
   async upload<T>(url: string, file: { uri: string; name: string; type: string }): Promise<T> {
-    const send = async (token: string | null) => {
-      const form = new FormData();
-      form.append('file', file as unknown as Blob);
-      return fetch(`${API_URL}${url}`, {
-        method: 'POST',
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-        body: form,
+    const send = (token: string | null) =>
+      new Promise<{ status: number; json: any }>((resolve, reject) => {
+        const form = new FormData();
+        form.append('file', file as unknown as Blob);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${API_URL}${url}`);
+        if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.timeout = 60000;
+        xhr.onload = () => {
+          let json: any = null;
+          try {
+            json = JSON.parse(xhr.responseText);
+          } catch {
+            // máy chủ trả về không phải JSON
+          }
+          resolve({ status: xhr.status, json });
+        };
+        xhr.onerror = () => reject(new AppError(0, ErrorCode.NETWORK, 'Network error'));
+        xhr.ontimeout = () => reject(new AppError(0, ErrorCode.NETWORK, 'Timeout'));
+        xhr.send(form);
       });
-    };
-    let res: Response;
-    try {
-      res = await send(tokenStorage.getAccess());
-      if (res.status === 401) {
-        const t = await refreshAccessToken();
-        if (!t) {
-          await tokenStorage.clear();
-          onSessionExpired?.();
-          throw new AppError(401, ErrorCode.UNAUTHORIZED, 'Unauthorized');
-        }
-        res = await send(t);
+
+    let res = await send(tokenStorage.getAccess());
+    if (res.status === 401) {
+      const t = await refreshAccessToken();
+      if (!t) {
+        await tokenStorage.clear();
+        onSessionExpired?.();
+        throw new AppError(401, ErrorCode.UNAUTHORIZED, 'Unauthorized');
       }
-    } catch (e) {
-      if (e instanceof AppError) throw e;
-      throw new AppError(0, ErrorCode.NETWORK, String(e));
+      res = await send(t);
     }
-    const json = await res.json().catch(() => null);
-    if (!res.ok) {
+    const { status, json } = res;
+    if (status < 200 || status >= 300) {
       const serverCode = json?.error?.error;
       const code =
         serverCode && (Object.values(ErrorCode) as string[]).includes(serverCode)
           ? (serverCode as ErrorCode)
-          : (CODE_BY_STATUS[res.status] ?? ErrorCode.UNKNOWN);
-      throw new AppError(res.status, code, json?.error?.message ?? 'Upload failed');
+          : (CODE_BY_STATUS[status] ?? ErrorCode.UNKNOWN);
+      throw new AppError(status, code, json?.error?.message ?? 'Upload failed');
     }
     return json.data as T;
   },

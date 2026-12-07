@@ -42,6 +42,7 @@ Mỗi màn F2–F4 **đã có file trống đúng tên** và đã đăng ký tro
 - Không ghi cứng mã màu, cỡ chữ, bo góc: lấy từ `theme` (`colors`, `spacing`, `radius`, `fontSize`, `touch`).
 - Dùng component có sẵn trong `components/` trước khi tự viết. Nhãn trạng thái: `<StatusTag {...requestStatusTag(s)} />` (hàm trong `utils/tags.ts`).
 - Chữ hiển thị tiếng Việt; nhãn enum lấy từ `utils/messages.ts`, không tự viết lại.
+- Tải ảnh/tệp lên: dùng `api.upload()` (XMLHttpRequest). **Không** dùng `fetch` với FormData: từ Expo SDK 52+ `fetch` là expo/fetch, không gửi được phần `{ uri, name, type }`.
 - Ảnh từ máy chủ là đường dẫn tương đối `/uploads/...`: hiển thị bằng `PhotoPlaceholder uri={url}` hoặc `resolveImageUrl(url)`.
 
 **Gọi API và dữ liệu**

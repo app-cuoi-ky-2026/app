@@ -1,5 +1,6 @@
 // Các component dùng lại (tài liệu chuẩn chung mục 4.3). Import từ '../../components'.
 export * from './AppLogo';
+export * from './Avatar';
 export * from './Button';
 export * from './Card';
 export * from './Chip';

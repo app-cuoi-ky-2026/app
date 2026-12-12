@@ -6,12 +6,6 @@ export enum ItemType {
   TRADE = 'TRADE',
 }
 
-export enum ItemCondition {
-  LIKE_NEW = 'LIKE_NEW',
-  GOOD = 'GOOD',
-  USED = 'USED',
-}
-
 export enum ItemStatus {
   AVAILABLE = 'AVAILABLE',
   LOCKED = 'LOCKED',

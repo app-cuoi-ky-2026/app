@@ -6,9 +6,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { Button, ChipGroup, FieldLabel, PhotoPlaceholder, TextField, useToast } from '../../../components';
 import { colors, fontSize, radius, spacing } from '../../../theme';
-import { ItemCondition, ItemType } from '../../../types/enums';
+import { ItemType } from '../../../types/enums';
 import { Item, ItemInput } from '../../../types/models';
-import { itemConditionLabel, itemTypeLabel, getErrorMessage } from '../../../utils/messages';
+import { itemTypeLabel, getErrorMessage } from '../../../utils/messages';
 import { postApi } from '../../../api/postApi';
 import { getCurrentCoords, reverseGeocode } from '../hooks/useCurrentLocation';
 
@@ -17,7 +17,6 @@ const MAX_WIDTH = 1280;
 
 type Photo = { key: string; url?: string; localUri?: string; uploading?: boolean };
 
-const conditionOptions = Object.values(ItemCondition).map((v) => ({ value: v, label: itemConditionLabel[v] }));
 const typeOptions = Object.values(ItemType).map((v) => ({ value: v, label: itemTypeLabel[v] }));
 
 /** Nén ảnh (rộng tối đa 1280, JPEG 0.7) trước khi gửi để nhanh và dưới 5 MB */
@@ -52,7 +51,7 @@ export function PostForm({
   );
   const [title, setTitle] = useState(initial?.title ?? '');
   const [description, setDescription] = useState(initial?.description ?? '');
-  const [condition, setCondition] = useState<ItemCondition | null>(initial?.condition ?? null);
+  const [condition, setCondition] = useState(initial?.condition ?? '');
   const [type, setType] = useState<ItemType | null>(initial?.type ?? null);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(
     initial ? { lat: initial.lat, lng: initial.lng } : null,
@@ -115,7 +114,7 @@ export function PostForm({
     // Bài mới bắt buộc có ảnh như mock UI; bài cũ (ví dụ dữ liệu mẫu) được sửa khi chưa có ảnh
     photos: !initial && photos.length === 0 ? 'Thêm ít nhất 1 ảnh' : null,
     title: !title.trim() ? 'Nhập tên món đồ' : null,
-    condition: !condition ? 'Chọn tình trạng' : null,
+    condition: !condition.trim() ? 'Nhập tình trạng' : null,
     type: !type ? 'Chọn hình thức đăng' : null,
     location: !coords ? 'Bấm "Dùng vị trí hiện tại" để lấy vị trí' : !addressText.trim() ? 'Nhập địa chỉ' : null,
   };
@@ -126,7 +125,7 @@ export function PostForm({
       toast.show('Đang tải ảnh, vui lòng chờ.', 'info');
       return;
     }
-    if (!valid || !coords || !condition || !type) {
+    if (!valid || !coords || !type) {
       setShowErrors(true);
       toast.show('Vui lòng nhập đầy đủ các trường bắt buộc.');
       return;
@@ -134,7 +133,7 @@ export function PostForm({
     onSubmit({
       title: title.trim(),
       description: description.trim(),
-      condition,
+      condition: condition.trim(),
       type,
       lat: coords.lat,
       lng: coords.lng,
@@ -193,11 +192,15 @@ export function PostForm({
           maxLength={2000}
         />
 
-        <View style={styles.field}>
-          <FieldLabel label="Tình trạng" required />
-          <ChipGroup options={conditionOptions} value={condition} onChange={setCondition} />
-          {err('condition') ? <Text style={styles.error}>{err('condition')}</Text> : null}
-        </View>
+        <TextField
+          label="Tình trạng"
+          required
+          placeholder="Ví dụ: Còn tốt, hơi trầy ở yên xe"
+          value={condition}
+          onChangeText={setCondition}
+          maxLength={100}
+          error={err('condition')}
+        />
 
         <View style={styles.field}>
           <FieldLabel label="Hình thức đăng" required />

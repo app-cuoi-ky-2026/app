@@ -80,6 +80,7 @@ Mỗi người chỉ sửa trong thư mục module của mình. Cần đổi ph�
 | `components/StateViews.tsx` | Màn đang tải / lỗi có nút thử lại / danh sách rỗng |
 | `components/PlaceholderScreen.tsx` | Màn trống tạm cho các màn chưa làm |
 | `components/AppLogo.tsx` | Logo ở góc tiêu đề |
+| `components/Avatar.tsx` | Ảnh đại diện tròn, chưa có ảnh thì hiện chữ cái đầu của tên |
 | `navigation/RootNavigator.tsx` | Điều hướng gốc: nhóm Đăng nhập và nhóm chính; đăng ký mọi màn con |
 | `navigation/MainTabs.tsx` | 5 tab dưới cùng: Trang chủ, Bài đăng, Yêu cầu, Giao dịch, Thông báo |
 | `navigation/types.ts` | Tên màn và tham số truyền giữa các màn |
@@ -95,6 +96,7 @@ Mỗi người chỉ sửa trong thư mục module của mình. Cần đổi ph�
 |---|---|---|
 | `account/AuthContext.tsx` | Giữ phiên đăng nhập: `useAuth()` → `user`, `login`, `register`, `logout` | TV1 |
 | `account/screens/LoginScreen.tsx`, `RegisterScreen.tsx` | F1.2 Đăng nhập, Đăng ký | TV1 |
+| `account/screens/ProfileScreen.tsx` | Tài khoản của tôi: thông tin người dùng, nút Đăng xuất (bấm ảnh đại diện ở Trang chủ) | TV1 |
 | `post/screens/HomeScreen.tsx` | F1.1 Trang chủ: tìm kiếm, lọc, sắp theo khoảng cách | TV1 |
 | `post/screens/CreatePostScreen.tsx`, `PostSuccessScreen.tsx` | F1.3 Tạo bài, F1.4 Đăng thành công | TV1 |
 | `post/screens/MyPostsScreen.tsx`, `MyPostDetailScreen.tsx` | F1.5 Bài đăng của tôi, F1.6 Chi tiết bài của tôi | TV1 |

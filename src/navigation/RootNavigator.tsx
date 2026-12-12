@@ -7,6 +7,7 @@ import MainTabs from './MainTabs';
 // Tài khoản (TV1)
 import LoginScreen from '../features/account/screens/LoginScreen';
 import RegisterScreen from '../features/account/screens/RegisterScreen';
+import ProfileScreen from '../features/account/screens/ProfileScreen';
 // Bài đăng (TV1)
 import CreatePostScreen from '../features/post/screens/CreatePostScreen';
 import PostSuccessScreen from '../features/post/screens/PostSuccessScreen';
@@ -49,6 +50,7 @@ export default function RootNavigator() {
       ) : (
         <Stack.Group>
           <Stack.Screen name="MainTabs" component={MainTabs} />
+          <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen name="CreatePost" component={CreatePostScreen} />
           <Stack.Screen name="PostSuccess" component={PostSuccessScreen} options={{ gestureEnabled: false }} />
           <Stack.Screen name="MyPostDetail" component={MyPostDetailScreen} />

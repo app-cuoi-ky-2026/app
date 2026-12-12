@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { Button, ConfirmDialog, EmptyView, ErrorView, ItemCard, LoadingView, ScreenHeader, StatusTag } from '../../../components';
+import { Button, EmptyView, ErrorView, ItemCard, LoadingView, ScreenHeader, StatusTag } from '../../../components';
 import { colors, fontSize, radius, spacing } from '../../../theme';
 import { TabScreenProps } from '../../../navigation/types';
 import { ItemStatus } from '../../../types/enums';
 import { Item } from '../../../types/models';
 import { getErrorMessage, itemTypeShortLabel } from '../../../utils/messages';
 import { itemStatusTag, itemTypeTag } from '../../../utils/tags';
-import { useAuth } from '../../account/AuthContext';
 import { DeletePostDialog } from '../components/DeletePostDialog';
 import { useMyItems } from '../hooks/useItems';
 
@@ -38,22 +36,13 @@ export function MyItemTags({ item }: { item: Item }) {
 
 /** F1.5 Bài đăng của tôi */
 export default function MyPostsScreen({ navigation }: TabScreenProps<'MyPosts'>) {
-  const { logout } = useAuth();
   const query = useMyItems();
   const items = query.data?.pages.flatMap((p) => p.result) ?? [];
   const [deleting, setDeleting] = useState<Item | null>(null);
-  const [askLogout, setAskLogout] = useState(false);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScreenHeader
-        title="Bài đăng của tôi"
-        right={
-          <Pressable onPress={() => setAskLogout(true)} hitSlop={10} accessibilityLabel="Đăng xuất">
-            <Ionicons name="log-out-outline" size={24} color={colors.text} />
-          </Pressable>
-        }
-      />
+      <ScreenHeader title="Bài đăng của tôi" />
       {query.isPending ? (
         <LoadingView />
       ) : query.isError && !items.length ? (
@@ -102,17 +91,6 @@ export default function MyPostsScreen({ navigation }: TabScreenProps<'MyPosts'>)
       </Pressable>
 
       <DeletePostDialog item={deleting} onClose={() => setDeleting(null)} />
-      <ConfirmDialog
-        visible={askLogout}
-        title="Đăng xuất?"
-        message="Bạn sẽ cần đăng nhập lại để đăng đồ và gửi yêu cầu."
-        confirmText="Đăng xuất"
-        onCancel={() => setAskLogout(false)}
-        onConfirm={() => {
-          setAskLogout(false);
-          logout();
-        }}
-      />
     </SafeAreaView>
   );
 }

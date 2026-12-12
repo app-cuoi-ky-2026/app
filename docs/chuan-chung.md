@@ -26,7 +26,7 @@ Nhóm đã thống nhất React Native cho giao diện và NestJS cho máy chủ
 | Xử lý đồng thời | Transaction của Sequelize cộng khóa dòng (SELECT … FOR UPDATE) trên bảng item | Khi nhiều người cùng thao tác trên một món, chỉ một thao tác thắng | Chi tiết ở mục 8 |
 | Hẹn giờ 30 phút, 24 giờ | @Cron chạy mỗi phút trên máy chủ để xử lý giao dịch quá hạn (ScheduleModule đã bật sẵn trong app.module.ts) | Máy chủ chạy nền nên không phụ thuộc có ai mở app | Chi tiết ở mục 9 |
 | Thông báo | Dùng lại module notification có sẵn (bảng notification), Thành viên 2 sửa lại loại thông báo; app gọi lại API mỗi 15 giây khi đang mở và hiện số chưa đọc trên tab | Đơn giản, chắc chạy được | Thông báo đẩy khi app đóng là phần mở rộng, cần build riêng và nhiều cấu hình |
-| Ảnh | App gửi từng ảnh lên POST /api/file/image/upload (multipart, trường file); máy chủ lưu file vào thư mục backend/uploads và trả về đường dẫn tương đối dạng /uploads/abc.jpg, phục vụ tĩnh bằng app.useStaticAssets trong main.ts. App ghép địa chỉ máy chủ vào trước để hiển thị. Khi tạo hoặc sửa bài, app gửi mảng đường dẫn photoUrls | Không cần dịch vụ ngoài, khóa API hay Internet; chạy được trong mạng nội bộ khi trình bày | Đã bỏ freeimage.host và FILE_API_KEY khỏi bộ khung. Không đẩy thư mục uploads lên Git. Tối đa 3 ảnh mỗi bài, mỗi ảnh tối đa 5 MB; app nén ảnh (quality 0.7) trước khi gửi |
+| Ảnh | App gửi từng ảnh lên POST /api/file/image/upload (multipart, trường file); máy chủ lưu file vào thư mục backend/uploads và trả về đường dẫn tương đối dạng /uploads/abc.jpg, phục vụ tĩnh bằng app.useStaticAssets trong main.ts. App ghép địa chỉ máy chủ vào trước để hiển thị. Khi tạo hoặc sửa bài, app gửi mảng đường dẫn photoUrls | Không cần dịch vụ ngoài, khóa API hay Internet; chạy được trong mạng nội bộ khi trình bày | Đã bỏ freeimage.host và FILE_API_KEY khỏi bộ khung. Không đẩy thư mục uploads lên Git. Tối đa 3 ảnh mỗi bài, mỗi ảnh tối đa 5 MB; app nén ảnh (quality 0.7) trước khi gửi, gửi bằng api.upload (XMLHttpRequest) vì fetch của Expo SDK 58 không gửi được ảnh dạng { uri } |
 | Vị trí | expo-location lấy GPS; lưu lat, lng và địa chỉ chữ; máy chủ tính khoảng cách bằng công thức Haversine trong câu truy vấn và sắp xếp tăng dần | Đáp ứng bài toán tìm kiếm theo vị trí địa lý mà không cần tiện ích mở rộng | Bản đầu: nút dùng vị trí hiện tại. Chọn trên bản đồ là phần mở rộng |
 | Đăng nhập | Email và mật khẩu theo bộ khung: POST /api/auth/login?provider=email trả về access_token, refresh_token và user; hạn access token đặt bằng JWT_EXPIRES_IN (mẫu 30d). App lưu cả hai token bằng expo-secure-store. Đăng ký vẫn bắt buộc nhập số điện thoại để hiện cho đối phương khi giao dịch | Có sẵn trong bộ khung, không phải viết lại; không cần SMS OTP. Mock UI F1.2 đã sửa ô Số điện thoại thành Email | Không xác minh email và số điện thoại thật. Bộ khung có thêm đăng nhập Google và quên mật khẩu qua email, app không dùng |
 | Chạy thử trên máy thật | Điện thoại và máy chạy máy chủ nối cùng Wi-Fi; app gọi API qua địa chỉ IP trong mạng nội bộ | Không cần thuê máy chủ | Khi trình bày: dùng cùng mạng hoặc công cụ tạo đường hầm (ví dụ ngrok) |
@@ -151,13 +151,13 @@ Lấy từ bản mock UI. Thành viên 1 tạo sẵn thư mục theme và các c
 | ConfirmDialog | Hộp thoại xác nhận: tiêu đề, một dòng giải thích, nút chính, nút phụ (mẫu F1.8) |
 | ResultScreen | Màn thành công hoặc kết quả: biểu tượng, tiêu đề, mô tả, 2 nút (mẫu F1.4) |
 | PhotoPlaceholder | Khối xám có chữ Ảnh khi chưa có ảnh |
+| Avatar | Ảnh đại diện tròn; chưa có ảnh thì hiện chữ cái đầu của tên |
 
 ### 4.4. Nhãn tiếng Việt của trạng thái (app/src/types/enums.ts và utils/messages.ts)
 
 | Nhóm | Giá trị enum và nhãn hiển thị |
 |---|---|
 | ItemType | GIVEAWAY: Tặng miễn phí; TRADE: Trao đổi |
-| ItemCondition | LIKE_NEW: Như mới; GOOD: Còn tốt; USED: Đã dùng nhiều |
 | ItemStatus | AVAILABLE: Khả dụng; LOCKED: Đã khóa; COMPLETED: Hoàn thành |
 | RequestStatus | PENDING: Đang chờ; ACCEPTED: Đã chấp nhận; REJECTED: Đã từ chối; WITHDRAWN: Đã rút |
 | OfferStatus | PENDING: Đang chờ; ACCEPTED: Đã chấp nhận; REJECTED: Đã từ chối; WITHDRAWN: Đã rút; INVALID: Không còn hiệu lực |
@@ -177,7 +177,7 @@ export class ItemModel extends Model implements Item {
   @Column({ allowNull: false }) title: string;
   @Column(DataType.TEXT) description?: string;
   @Column({ type: DataType.ENUM(...Object.values(ItemType)) }) type: ItemType;            // GIVEAWAY | TRADE
-  @Column({ type: DataType.ENUM(...Object.values(ItemCondition)) }) condition: ItemCondition; // LIKE_NEW | GOOD | USED
+  @Column({ type: DataType.STRING(100) }) condition: string;                                // tự nhập, ví dụ "Còn tốt, hơi trầy"
   @Column({ type: DataType.ENUM(...Object.values(ItemStatus)), defaultValue: ItemStatus.AVAILABLE }) status: ItemStatus;
   @Column(DataType.DOUBLE) lat: number;
   @Column(DataType.DOUBLE) lng: number;
@@ -192,7 +192,7 @@ export class ItemModel extends Model implements Item {
 | Bảng | Cột chính | Ghi chú |
 |---|---|---|
 | user | _id, fullname, email (duy nhất), phone (duy nhất), avatar. Mật khẩu băm nằm ở bảng auth_provider | Có sẵn trong bộ khung. Email là tên đăng nhập; số điện thoại hiển thị cho đối phương khi giao dịch được tạo. Thành viên 1 bỏ các cột thừa (CCCD, ngân hàng, tổ chức) |
-| item | _id, ownerId, title, description, type, condition, status, lat, lng, addressText, deletedAt | Xem 4.4 cho giá trị enum. Xóa mềm (paranoid: true): xóa bài chỉ ghi deletedAt, các truy vấn thường tự bỏ qua bài đã xóa |
+| item | _id, ownerId, title, description, type, condition, status, lat, lng, addressText, deletedAt | Xem 4.4 cho giá trị enum. condition (tình trạng) là chữ người đăng tự nhập, tối đa 100 ký tự, không phải enum. Xóa mềm (paranoid: true): xóa bài chỉ ghi deletedAt, các truy vấn thường tự bỏ qua bài đã xóa |
 | item_photo | _id, itemId (onDelete CASCADE), url, sortOrder | 0 đến 3 ảnh mỗi bài; url là đường dẫn tương đối /uploads/<tên file>; ảnh đầu tiên là ảnh đại diện |
 | gift_request | _id, itemId, requesterId, status | Duy nhất theo (itemId, requesterId), khai báo bằng unique index trong @Table. Gửi lại được nếu bản cũ là WITHDRAWN hoặc REJECTED: cập nhật lại bản cũ thành PENDING |
 | offer | _id, itemXId, itemYId, offererId, status | Duy nhất theo (itemXId, offererId). Quy tắc gửi lại giống gift_request. INVALID khi X hoặc Y đã bị khóa |
@@ -222,7 +222,7 @@ Chỉ món đồ AVAILABLE mới được nhận yêu cầu hoặc đề xuất 
 
 ### 6.2. Khung điều hướng chính
 
-RootNavigator (Thành viên 1) gồm nhóm Đăng nhập (Login, Register) và nhóm chính MainTabs với 5 tab. Các màn con là các màn trong stack nằm trên MainTabs, không hiện thanh tab. Thành viên 1 tạo sẵn 5 màn tab rỗng đúng tên:
+RootNavigator (Thành viên 1) gồm nhóm Đăng nhập (Login, Register) và nhóm chính MainTabs với 5 tab. Các màn con là các màn trong stack nằm trên MainTabs, không hiện thanh tab. Thành viên 1 tạo sẵn 5 màn tab rỗng đúng tên. Tiêu đề các màn dùng ScreenHeader, góc phải là logo ứng dụng; riêng Trang chủ hiện ảnh đại diện (Avatar), bấm vào mở màn Tài khoản (Profile), nơi có nút Đăng xuất:
 
 | Tab | Màn hình | Tên tab | Người viết nội dung |
 |---|---|---|---|
@@ -238,7 +238,7 @@ Tham số truyền qua navigation, kiểu khai báo trong navigation/types.ts (T
 
 ```
 export type RootStackParamList = {
-  Login: undefined; Register: undefined; MainTabs: undefined;
+  Login: undefined; Register: undefined; MainTabs: undefined; Profile: undefined;
   CreatePost: undefined; PostSuccess: { itemId: string };
   MyPostDetail: { itemId: string }; EditPost: { itemId: string };
   ItemDetail: { itemId: string };
@@ -256,6 +256,7 @@ export type RootStackParamList = {
 |---|---|---|---|---|
 | F1.1 | Trang chủ | HomeScreen | TV1 | — |
 | F1.2 | Đăng nhập, đăng ký | LoginScreen, RegisterScreen | TV1 | — |
+| (thêm) | Tài khoản của tôi: thông tin, Đăng xuất | ProfileScreen | TV1 | — |
 | F1.3 | Tạo bài đăng | CreatePostScreen | TV1 | — |
 | F1.4 | Đăng bài thành công | PostSuccessScreen | TV1 | itemId |
 | F1.5 | Bài đăng của tôi | MyPostsScreen | TV1 | — |

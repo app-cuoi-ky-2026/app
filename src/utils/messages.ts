@@ -2,7 +2,6 @@
 import {
   CancelStatus,
   ErrorCode,
-  ItemCondition,
   ItemStatus,
   ItemType,
   OfferStatus,
@@ -20,12 +19,6 @@ export const itemTypeLabel: Record<ItemType, string> = {
 export const itemTypeShortLabel: Record<ItemType, string> = {
   [ItemType.GIVEAWAY]: 'Tặng',
   [ItemType.TRADE]: 'Trao đổi',
-};
-
-export const itemConditionLabel: Record<ItemCondition, string> = {
-  [ItemCondition.LIKE_NEW]: 'Như mới',
-  [ItemCondition.GOOD]: 'Còn tốt',
-  [ItemCondition.USED]: 'Đã dùng nhiều',
 };
 
 export const itemStatusLabel: Record<ItemStatus, string> = {

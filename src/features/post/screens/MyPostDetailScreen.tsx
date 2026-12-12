@@ -5,7 +5,7 @@ import { Button, ErrorView, LoadingView, ScreenHeader, StatusTag } from '../../.
 import { colors, fontSize, spacing } from '../../../theme';
 import { RootScreenProps } from '../../../navigation/types';
 import { ItemStatus, ItemType } from '../../../types/enums';
-import { getErrorMessage, itemConditionLabel } from '../../../utils/messages';
+import { getErrorMessage } from '../../../utils/messages';
 import { itemStatusTag, itemTypeTag } from '../../../utils/tags';
 import { DeletePostDialog } from '../components/DeletePostDialog';
 import { InfoRows } from '../components/InfoRows';
@@ -57,7 +57,7 @@ export default function MyPostDetailScreen({ navigation, route }: RootScreenProp
         <Text style={styles.title}>{item.title}</Text>
         <InfoRows
           rows={[
-            { label: 'Tình trạng', value: itemConditionLabel[item.condition] },
+            { label: 'Tình trạng', value: item.condition },
             { label: 'Địa điểm', value: item.addressText },
             { label: 'Mô tả', value: item.description },
           ]}

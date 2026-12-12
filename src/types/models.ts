@@ -2,7 +2,6 @@
 // Thời gian là chuỗi ISO 8601. Khóa chính luôn tên _id.
 import {
   CancelStatus,
-  ItemCondition,
   ItemStatus,
   ItemType,
   NotificationType,
@@ -58,7 +57,8 @@ export interface Item {
   title: string;
   description?: string | null;
   type: ItemType;
-  condition: ItemCondition;
+  /** Tình trạng do người đăng tự nhập, ví dụ "Còn tốt, hơi trầy" (tối đa 100 ký tự) */
+  condition: string;
   status: ItemStatus;
   lat: number;
   lng: number;
@@ -79,7 +79,8 @@ export interface ItemInput {
   title: string;
   description?: string;
   type: ItemType;
-  condition: ItemCondition;
+  /** Tình trạng do người đăng tự nhập, ví dụ "Còn tốt, hơi trầy" (tối đa 100 ký tự) */
+  condition: string;
   lat: number;
   lng: number;
   addressText: string;

@@ -7,7 +7,7 @@ import { colors, fontSize, spacing } from '../../../theme';
 import { RootScreenProps } from '../../../navigation/types';
 import { ItemStatus, ItemType } from '../../../types/enums';
 import { distanceKm, formatDistance } from '../../../utils/format';
-import { getErrorMessage, itemConditionLabel } from '../../../utils/messages';
+import { getErrorMessage } from '../../../utils/messages';
 import { itemTypeTag } from '../../../utils/tags';
 import { useAuth } from '../../account/AuthContext';
 import { InfoRows } from '../components/InfoRows';
@@ -59,7 +59,7 @@ export default function ItemDetailScreen({ navigation, route }: RootScreenProps<
         <Text style={styles.title}>{item.title}</Text>
         <InfoRows
           rows={[
-            { label: 'Tình trạng', value: itemConditionLabel[item.condition] },
+            { label: 'Tình trạng', value: item.condition },
             { label: 'Địa điểm', value: dist ? `Cách bạn ${dist} · ${item.addressText}` : item.addressText },
             { label: 'Mô tả', value: item.description },
           ]}

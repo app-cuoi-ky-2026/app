@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fontSize } from '../theme';
 import { Item } from '../types/models';
-import { itemConditionLabel } from '../utils/messages';
 import { formatDistance } from '../utils/format';
 import { itemTypeTag } from '../utils/tags';
 import { Card } from './Card';
@@ -31,7 +30,7 @@ export function ItemCard({
   const sub =
     subtitle !== undefined
       ? subtitle
-      : [itemConditionLabel[item.condition], dist ? `cách ${dist}` : null].filter(Boolean).join(' · ');
+      : [item.condition, dist ? `cách ${dist}` : null].filter(Boolean).join(' · ');
   return (
     <Card onPress={onPress} style={styles.card}>
       <View style={styles.row}>

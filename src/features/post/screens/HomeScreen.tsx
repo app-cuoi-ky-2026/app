@@ -8,6 +8,7 @@ import { colors, fontSize, radius, spacing } from '../../../theme';
 import { TabScreenProps } from '../../../navigation/types';
 import { ItemType } from '../../../types/enums';
 import { getErrorMessage } from '../../../utils/messages';
+import { myItemTag, mySentTag } from '../../../utils/tags';
 import { useHomeItems } from '../hooks/useItems';
 import { useCurrentLocation } from '../hooks/useCurrentLocation';
 
@@ -98,9 +99,20 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           data={items}
           keyExtractor={(it) => it._id}
           contentContainerStyle={styles.list}
-          renderItem={({ item }) => (
-            <ItemCard item={item} onPress={() => navigation.navigate('ItemDetail', { itemId: item._id })} />
-          )}
+          renderItem={({ item }) => {
+            // Bài của tôi: nhãn "Bài của bạn" + viền nổi bật, bấm vào mở thẳng màn quản lý bài
+            const mine = !!user && item.ownerId === user._id;
+            return (
+              <ItemCard
+                item={item}
+                highlighted={mine}
+                extraTags={[mine ? myItemTag : mySentTag(item)]}
+                onPress={() =>
+                  navigation.navigate(mine ? 'MyPostDetail' : 'ItemDetail', { itemId: item._id })
+                }
+              />
+            );
+          }}
           onEndReached={() => query.hasNextPage && !query.isFetchingNextPage && query.fetchNextPage()}
           onEndReachedThreshold={0.4}
           refreshControl={

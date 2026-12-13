@@ -9,15 +9,15 @@ import { OffersTab } from '../../trade/components/OffersTab';
 type TabKey = 'requests' | 'offers';
 
 const TABS: { value: TabKey; label: string }[] = [
-  { value: 'requests', label: 'Yêu cầu' },
+  { value: 'requests', label: 'Nhận đồ' },
   { value: 'offers', label: 'Đề xuất' },
 ];
 
-/** F2.4 / F3.5 Yêu cầu của tôi – gồm hai tab: Yêu cầu (TV2) và Đề xuất (Phạm Minh Đức) */
+/** F2.4 / F3.5 Yêu cầu của tôi – gồm hai tab: Yêu cầu (TV2) và Đề xuất (TV3: Phạm Minh Đức) */
 export default function MyRequestsScreen({ route }: TabScreenProps<'Requests'>) {
   const [tab, setTab] = useState<TabKey>(route.params?.tab ?? 'requests');
 
-  // Đồng bộ tab khi được điều hướng tới kèm tham số
+  // Nếu màn khác chuyển về đây và báo mở sẵn tab nào thì tự chuyển sang tab đó
   useEffect(() => {
     if (route.params?.tab) setTab(route.params.tab);
   }, [route.params?.tab]);

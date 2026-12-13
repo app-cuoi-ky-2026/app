@@ -70,6 +70,10 @@ export interface Item {
   /** Có ở GET /item/mine và khi chủ bài xem chi tiết */
   pendingRequestCount?: number;
   pendingOfferCount?: number;
+  /** Có ở GET /item và khi người khác xem chi tiết: _id yêu cầu nhận đồ / đề xuất trao đổi mình đã gửi
+   *  cho món này (PENDING hoặc ACCEPTED), null nếu chưa gửi */
+  myRequestId?: string | null;
+  myOfferId?: string | null;
   createdAt: string;
   updatedAt: string;
 }

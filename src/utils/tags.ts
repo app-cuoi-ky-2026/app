@@ -16,6 +16,17 @@ export const itemTypeTag = (t: ItemType, label = itemTypeLabel[t]): Tag => ({
   label,
 });
 
+/** Nhãn đánh dấu bài của chính người đang xem (trang chủ) */
+export const myItemTag: Tag = { kind: 'mine', label: 'Bài của bạn' };
+
+/** Nhãn "đã gửi" khi mình đã gửi yêu cầu/đề xuất cho món này (myRequestId / myOfferId), null nếu chưa */
+export const mySentTag = (it: { myRequestId?: string | null; myOfferId?: string | null }): Tag | null =>
+  it.myOfferId
+    ? { kind: 'pending', label: 'Đã gửi đề xuất' }
+    : it.myRequestId
+      ? { kind: 'pending', label: 'Đã gửi yêu cầu' }
+      : null;
+
 export const itemStatusTag = (s: ItemStatus): Tag => ({
   kind: s === ItemStatus.LOCKED ? 'pending' : 'gift',
   label: itemStatusLabel[s],

@@ -64,7 +64,8 @@ Mỗi người chỉ sửa trong thư mục module của mình. Cần đổi ph�
 | `api/tokenStorage.ts` | Lưu access/refresh token bằng expo-secure-store |
 | `api/accountApi.ts` | API tài khoản: đăng ký, đăng nhập, đăng xuất, thông tin của tôi |
 | `api/postApi.ts` | API bài đăng: danh sách, chi tiết, tạo, sửa, xóa, tải ảnh |
-| `api/giftApi.ts`, `tradeApi.ts`, `txnApi.ts`, `notificationApi.ts` | *Chưa có* – TV2, TV3, TV4 tạo khi làm module |
+| `api/tradeApi.ts` | API trao đổi: gửi, xem, chấp nhận, từ chối, rút đề xuất |
+| `api/giftApi.ts`, `txnApi.ts`, `notificationApi.ts` | *Chưa có* – TV2, TV4 tạo khi làm module |
 | `theme/colors.ts` | Bảng màu theo mock UI |
 | `theme/spacing.ts` | Lề, bo góc, cỡ chữ, chiều cao vùng chạm |
 | `components/Button.tsx` | Nút chính / viền, có trạng thái đang xử lý |
@@ -107,8 +108,13 @@ Mỗi người chỉ sửa trong thư mục module của mình. Cần đổi ph�
 | `post/components/PhotoGallery.tsx`, `InfoRows.tsx` | Ảnh lớn vuốt ngang; thẻ thông tin nhiều dòng | TV1 |
 | `post/hooks/useItems.ts` | Hook React Query cho bài đăng; `invalidateItems()` để làm mới danh sách | TV1 |
 | `post/hooks/useCurrentLocation.ts` | Lấy vị trí hiện tại và địa chỉ chữ | TV1 |
-| `gift/screens/*` | F2.2 – F2.8, Yêu cầu của tôi, Thông báo (đang là màn trống) | TV2 |
-| `trade/screens/*` | F3.2 – F3.8 (đang là màn trống) | TV3 |
+| `gift/screens/*` | F2.2 – F2.8, Thông báo (đang là màn trống); `MyRequestsScreen.tsx` đã có vỏ 2 tab gắn sẵn `OffersTab` của TV3 | TV2 |
+| `trade/screens/PickMyItemScreen.tsx` | F3.2 Chọn món của tôi (lọc món Trao đổi còn khả dụng) | TV3 |
+| `trade/screens/ConfirmOfferScreen.tsx`, `OfferSuccessScreen.tsx` | F3.3 Xác nhận đề xuất, F3.4 Gửi đề xuất thành công | TV3 |
+| `trade/screens/OfferListScreen.tsx`, `OfferDetailScreen.tsx` | F3.6 Đề xuất nhận được, F3.7 Chi tiết đề xuất | TV3 |
+| `trade/components/OffersTab.tsx`, `OfferCard.tsx`, `TradePairCards.tsx` | F3.5 Tab Đề xuất của tôi; thẻ đề xuất; cặp thẻ hai món X ⇄ Y | TV3 |
+| `trade/components/AcceptOfferDialog.tsx` | F3.8 Confirm chấp nhận đề xuất | TV3 |
+| `trade/hooks/useOffers.ts` | Hook React Query cho đề xuất; tự làm mới danh sách bài đăng khi đổi trạng thái | TV3 |
 | `txn/screens/*` | F4.1 – F4.8 (đang là màn trống) | TV4 |
 
 Mỗi module có sẵn các thư mục `screens/`, `hooks/` (hook gọi API), `components/` (component riêng của module).

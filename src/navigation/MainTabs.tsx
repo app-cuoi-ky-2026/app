@@ -8,6 +8,7 @@ import MyPostsScreen from '../features/post/screens/MyPostsScreen';
 import MyRequestsScreen from '../features/gift/screens/MyRequestsScreen';
 import TransactionsScreen from '../features/txn/screens/TransactionsScreen';
 import NotificationsScreen from '../features/gift/screens/NotificationsScreen';
+import { useUnreadCount } from '../features/gift/hooks/useNotifications';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -22,9 +23,12 @@ const ICONS: Record<keyof MainTabParamList, [IconName, IconName]> = {
 
 /**
  * 5 tab chính (tài liệu chuẩn chung mục 6.2).
- * Số thông báo chưa đọc: Thành viên 2 thêm tabBarBadge cho tab Notifications.
+ * Tab Notifications hiện số thông báo chưa đọc (tabBarBadge, Thành viên 2), tự làm mới mỗi 15 giây khi app mở.
  */
 export default function MainTabs() {
+  const { data: unread } = useUnreadCount();
+  const badge = unread && unread > 0 ? (unread > 99 ? '99+' : unread) : undefined;
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -42,7 +46,11 @@ export default function MainTabs() {
       <Tab.Screen name="MyPosts" component={MyPostsScreen} options={{ title: 'Bài đăng' }} />
       <Tab.Screen name="Requests" component={MyRequestsScreen} options={{ title: 'Yêu cầu' }} />
       <Tab.Screen name="Transactions" component={TransactionsScreen} options={{ title: 'Giao dịch' }} />
-      <Tab.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Thông báo' }} />
+      <Tab.Screen
+        name="Notifications"
+        component={NotificationsScreen}
+        options={{ title: 'Thông báo', tabBarBadge: badge }}
+      />
     </Tab.Navigator>
   );
 }

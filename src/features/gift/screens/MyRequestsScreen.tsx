@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EmptyView, ScreenHeader, Segmented } from '../../../components';
+import { ScreenHeader, Segmented } from '../../../components';
 import { TabScreenProps } from '../../../navigation/types';
 import { colors, spacing } from '../../../theme';
 import { OffersTab } from '../../trade/components/OffersTab';
+import { RequestsTab } from '../components/RequestsTab';
 
 type TabKey = 'requests' | 'offers';
 
@@ -28,12 +29,7 @@ export default function MyRequestsScreen({ route }: TabScreenProps<'Requests'>) 
       <View style={styles.segmentWrap}>
         <Segmented options={TABS} value={tab} onChange={setTab} />
       </View>
-      {tab === 'requests' ? (
-        // Thành viên 2 thay phần này bằng RequestsTab khi làm
-        <EmptyView message="Màn hình đang được Thành viên 2 xây dựng." />
-      ) : (
-        <OffersTab />
-      )}
+      {tab === 'requests' ? <RequestsTab /> : <OffersTab />}
     </SafeAreaView>
   );
 }

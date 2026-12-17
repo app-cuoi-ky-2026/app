@@ -1,4 +1,4 @@
-# Trao đổi đồ cũ – App
+# Trao đồ cũ – App
 
 Ứng dụng di động giúp người dùng **tặng** hoặc **trao đổi** đồ cũ với người ở gần.
 Bài tập lớn cuối kỳ môn Lập trình di động – nhóm 4 thành viên. Máy chủ: [app-cuoi-ky-2026/backend](https://github.com/app-cuoi-ky-2026/backend).

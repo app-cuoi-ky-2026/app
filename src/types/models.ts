@@ -122,6 +122,16 @@ export interface TxnItem {
   item?: Item;
 }
 
+/** Cờ nút bấm của giao dịch cho người đang xem (máy chủ tính, app chỉ hiển thị) */
+export interface TxnActions {
+  canArrive: boolean;
+  canConfirm: boolean;
+  canRequestCancel: boolean;
+  canRespondCancel: boolean;
+  canCancelDirect: boolean;
+  myConfirmed: boolean;
+}
+
 export interface Txn {
   _id: string;
   type: ItemType;
@@ -140,6 +150,9 @@ export interface Txn {
   completedAt?: string | null;
   cancelledAt?: string | null;
   items?: TxnItem[];
+  /** Hạn tự động kế tiếp (hủy, chờ xác nhận, chờ đối phương đến); null nếu không có */
+  deadlineAt?: string | null;
+  actions?: TxnActions;
   owner?: Pick<User, '_id' | 'fullname' | 'phone'>;
   counterpart?: Pick<User, '_id' | 'fullname' | 'phone'>;
   createdAt: string;

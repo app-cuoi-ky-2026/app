@@ -161,6 +161,22 @@ npx expo start -c
 
 Viết migration mới: tạo `src/database/migrations/<YYYYMMDD>-<tên>.ts` có hai hàm `up(db)` và `down(db)` (xem file `20261212-item-condition-text.ts`), rồi thêm vào cuối mảng trong `migrations/index.ts`. Viết sao cho chạy được cả trên CSDL mới lẫn CSDL mà DB_SYNC đã sửa. Danh sách đã chạy lưu ở bảng `SequelizeMeta`.
 
+### 5.2. Thử module Giao dịch (TV4)
+
+```bash
+npx ts-node -r tsconfig-paths/register src/modules/transaction/scripts/test-txn.ts   # trong backend, cần npm run seed
+```
+
+Script tự tạo bài tạm, chạy 15 kịch bản (tạo giao dịch, hủy, xác nhận hoàn thành, hết hạn tự động, thao tác đồng thời) và tự dọn dữ liệu. Muốn **demo hết hạn tự động trên điện thoại**, đặt các mốc nhỏ trong `.env` rồi chạy lại backend; cron quét mỗi phút:
+
+```
+TXN_ARRIVE_WAIT_MIN=1        # chờ sau khi một bên báo đã đến (mặc định 30 phút)
+TXN_CANCEL_AUTO_HOURS=0.02   # A không phản hồi yêu cầu hủy thì tự chấp nhận (mặc định 24 giờ)
+TXN_CONFIRM_AUTO_HOURS=0.02  # bên kia không xác nhận thì tự hoàn tất (mặc định 24 giờ)
+```
+
+Nhớ đặt lại giá trị mặc định (30, 24, 24) sau khi demo.
+
 ## 6. Quy trình Git
 
 Theo mục 12 của [chuan-chung.md](chuan-chung.md):

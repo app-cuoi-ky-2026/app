@@ -38,7 +38,7 @@ export default function RegisterScreen({ navigation }: RootScreenProps<'Register
     }
     setLoading(true);
     try {
-      await register({ fullname: fullname.trim(), email, phone: phone.trim(), password });
+      await register({ fullname: fullname.trim(), email: email.trim(), phone: phone.trim(), password });
     } catch (e) {
       toast.show(getErrorMessage(e));
       setLoading(false);

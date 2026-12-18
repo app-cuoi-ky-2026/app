@@ -23,7 +23,7 @@ export default function LoginScreen({ navigation }: RootScreenProps<'Login'>) {
     }
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email.trim(), password);
     } catch (e) {
       toast.show(
         getErrorMessage(e, {
